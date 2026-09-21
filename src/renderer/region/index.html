@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'" />
+  <title>Select region</title>
+  <link rel="stylesheet" href="region.css" />
+</head>
+<body>
+  <div id="instructions">
+    <strong>Drag to select the area to record</strong>
+    <span>Esc to cancel</span>
+  </div>
+  <div id="selection" hidden>
+    <span class="dims" id="dims"></span>
+    <div class="confirm" id="confirm" hidden>
+      <button class="go" id="btnGo">
+        <span class="dot"></span>
+        Record this area
+      </button>
+      <button class="redo" id="btnRedo">Redraw</button>
+    </div>
+  </div>
+  <script src="region.js"></script>
+</body>
+</html>

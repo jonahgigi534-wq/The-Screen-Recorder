@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'" />
+  <title>Recording controls</title>
+  <link rel="stylesheet" href="controlbar.css" />
+</head>
+<body>
+  <div class="bar">
+    <div class="grip" title="Drag to move">
+      <span></span><span></span><span></span>
+      <span></span><span></span><span></span>
+    </div>
+
+    <div class="timer">
+      <span class="status-dot" id="statusDot"></span>
+      <span id="timer">0:00</span>
+    </div>
+
+    <div class="divider"></div>
+
+    <button class="ctl" id="btnPause" title="Pause">
+      <svg id="iconPause" viewBox="0 0 24 24" width="17" height="17"><path fill="currentColor" d="M8 5.5A1.5 1.5 0 0 1 9.5 7v10a1.5 1.5 0 0 1-3 0V7A1.5 1.5 0 0 1 8 5.5Zm8 0A1.5 1.5 0 0 1 17.5 7v10a1.5 1.5 0 0 1-3 0V7A1.5 1.5 0 0 1 16 5.5Z"/></svg>
+      <svg id="iconResume" viewBox="0 0 24 24" width="17" height="17" style="display:none"><path fill="currentColor" d="M8.5 6.06c0-1.17 1.28-1.9 2.28-1.28l9.48 5.94a1.5 1.5 0 0 1 0 2.56l-9.48 5.94c-1 .63-2.28-.1-2.28-1.28V6.06Z"/></svg>
+    </button>
+
+    <button class="ctl stop" id="btnStop" title="Stop and save">
+      <span class="stop-square"></span>
+    </button>
+
+    <button class="ctl" id="btnMic" title="Mute microphone">
+      <svg id="iconMicOn" viewBox="0 0 24 24" width="17" height="17"><path fill="currentColor" d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3Zm-6.25 9a.75.75 0 0 1 1.5 0 4.75 4.75 0 0 0 9.5 0 .75.75 0 0 1 1.5 0 6.25 6.25 0 0 1-5.5 6.2v1.55h2.5a.75.75 0 0 1 0 1.5h-6.5a.75.75 0 0 1 0-1.5h2.5V18.2A6.25 6.25 0 0 1 5.75 12Z"/></svg>
+      <svg id="iconMicOff" viewBox="0 0 24 24" width="17" height="17" style="display:none"><path fill="currentColor" d="M4.28 3.22a.75.75 0 0 0-1.06 1.06l16.5 16.5a.75.75 0 1 0 1.06-1.06l-3.4-3.4a6.22 6.22 0 0 0 .87-3.32.75.75 0 0 0-1.5 0c0 .8-.2 1.56-.55 2.24l-1.13-1.13c.27-.53.43-1.14.43-1.78V6a3 3 0 0 0-5.9-.78L4.28 3.22ZM9 9.94 14.7 15.63a3 3 0 0 1-5.7-1.3V9.94ZM7.25 12c0-.16-.05-.3-.13-.43L5.9 10.35a.75.75 0 0 0-.15.45v1.2c0 3.17 2.4 5.79 5.5 6.2v1.55H8.75a.75.75 0 0 0 0 1.5h6.5a.75.75 0 0 0 0-1.5h-2.5V18.2c.9-.12 1.74-.43 2.48-.9l-1.1-1.1a4.75 4.75 0 0 1-6.88-4.2Z"/></svg>
+    </button>
+
+    <button class="ctl" id="btnCam" title="Hide camera">
+      <svg id="iconCamOn" viewBox="0 0 24 24" width="17" height="17"><path fill="currentColor" d="M4.5 6A2.5 2.5 0 0 0 2 8.5v7A2.5 2.5 0 0 0 4.5 18h9a2.5 2.5 0 0 0 2.5-2.5v-1.3l3.4 2.3a1 1 0 0 0 1.6-.8V8.3a1 1 0 0 0-1.6-.8L16 9.8V8.5A2.5 2.5 0 0 0 13.5 6h-9Z"/></svg>
+      <svg id="iconCamOff" viewBox="0 0 24 24" width="17" height="17" style="display:none"><path fill="currentColor" d="M4.28 3.22a.75.75 0 0 0-1.06 1.06l16.5 16.5a.75.75 0 1 0 1.06-1.06L4.28 3.22ZM2 8.5A2.5 2.5 0 0 1 4.5 6h1.2l10.3 10.3v-.05 1.25A2.5 2.5 0 0 1 13.5 20h.05-9.05A2.5 2.5 0 0 1 2 17.5v-9Zm14 1.3 3.4-2.3a1 1 0 0 1 1.6.8v7.4a1 1 0 0 1-1.6.8L16 14.2V9.8ZM8.62 6l7.38 7.38V8.5A2.5 2.5 0 0 0 13.5 6H8.62Z"/></svg>
+    </button>
+
+    <div class="divider"></div>
+
+    <button class="ctl danger" id="btnCancel" title="Discard recording">
+      <svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M9 3.75A.75.75 0 0 1 9.75 3h4.5a.75.75 0 0 1 .75.75V5h4.25a.75.75 0 0 1 0 1.5h-.8l-.83 12.06A2.5 2.5 0 0 1 15.13 21H8.87a2.5 2.5 0 0 1-2.49-2.44L5.55 6.5h-.8a.75.75 0 0 1 0-1.5H9V3.75Z"/></svg>
+    </button>
+  </div>
+  <script src="controlbar.js"></script>
+</body>
+</html>

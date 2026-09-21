@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'" />
+  <title>Camera</title>
+  <link rel="stylesheet" href="bubble.css" />
+</head>
+<body>
+  <div class="bubble" id="bubble">
+    <div class="circle">
+      <video id="cam" autoplay muted playsinline></video>
+    </div>
+    <div class="resize-handle" id="resizeHandle" title="Drag to resize">
+      <svg viewBox="0 0 24 24" width="11" height="11"><path fill="currentColor" d="M21 15a1 1 0 0 0-1.7-.7l-4.6 4.6a1 1 0 0 0 .7 1.7h4.1a1.5 1.5 0 0 0 1.5-1.5V15Z"/></svg>
+    </div>
+  </div>
+  <script src="bubble.js"></script>
+</body>
+</html>

@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: file:; media-src 'self' file:; style-src 'self' 'unsafe-inline'" />
+  <title>TheScreenRecorder</title>
+  <link rel="stylesheet" href="launcher.css" />
+</head>
+<body>
+  <header id="titlebar">
+    <div class="brand">
+      <span class="brand-dot"><span></span></span>
+      TheScreenRecorder
+    </div>
+    <nav class="tabs" id="tabs">
+      <button class="tab active" data-view="record">New recording</button>
+      <button class="tab" data-view="library">Library</button>
+    </nav>
+    <div class="win-controls">
+      <button class="chrome-btn" id="btnSettings" title="Settings" aria-label="Settings">
+        <svg viewBox="0 0 24 24" width="15" height="15"><path fill="currentColor" d="M12 8.5A3.5 3.5 0 1 0 12 15.5 3.5 3.5 0 0 0 12 8.5Zm0 5.5a2 2 0 1 1 0-4 2 2 0 0 1 0 4Zm8.6-1.1-1.5-.3a7 7 0 0 0-.4-1.6l1.1-1.2a.9.9 0 0 0 .1-1.1l-1.1-1.9a.9.9 0 0 0-1-.4l-1.6.5c-.4-.3-.9-.6-1.4-.8l-.3-1.6a.9.9 0 0 0-.9-.7h-2.2a.9.9 0 0 0-.9.7l-.3 1.6c-.5.2-1 .5-1.4.8l-1.6-.5a.9.9 0 0 0-1 .4L3.1 8.7a.9.9 0 0 0 .1 1.1l1.1 1.2a7 7 0 0 0-.4 1.6l-1.5.3a.9.9 0 0 0-.7.9v2.2c0 .4.3.8.7.9l1.5.3c.1.6.2 1.1.4 1.6l-1.1 1.2a.9.9 0 0 0-.1 1.1l1.1 1.9c.2.4.6.5 1 .4l1.6-.5c.4.3.9.6 1.4.8l.3 1.6c.1.4.5.7.9.7h2.2c.4 0 .8-.3.9-.7l.3-1.6c.5-.2 1-.5 1.4-.8l1.6.5c.4.1.8 0 1-.4l1.1-1.9a.9.9 0 0 0-.1-1.1l-1.1-1.2c.2-.5.3-1 .4-1.6l1.5-.3c.4-.1.7-.5.7-.9v-2.2a.9.9 0 0 0-.7-.9Z" opacity=".85"/></svg>
+      </button>
+      <button class="chrome-btn" id="btnMin" title="Minimize" aria-label="Minimize">
+        <svg viewBox="0 0 24 24" width="15" height="15"><rect x="5" y="11" width="14" height="2" rx="1" fill="currentColor"/></svg>
+      </button>
+      <button class="chrome-btn close" id="btnClose" title="Close to tray" aria-label="Close">
+        <svg viewBox="0 0 24 24" width="15" height="15"><path fill="currentColor" d="m13.4 12 4.3-4.3-1.4-1.4L12 10.6 7.7 6.3 6.3 7.7l4.3 4.3-4.3 4.3 1.4 1.4 4.3-4.3 4.3 4.3 1.4-1.4Z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============================ RECORD ============================ -->
+    <section id="view-record" class="view">
+      <div class="mode-row">
+        <div class="segmented" id="modeSeg">
+          <button class="seg active" data-mode="screen">
+            <svg viewBox="0 0 24 24" width="17" height="17"><path fill="currentColor" d="M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1h-6v1.5h2.5a.75.75 0 0 1 0 1.5h-9a.75.75 0 0 1 0-1.5H10V17H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Zm.75 1.75v8.5h14.5v-8.5H4.75Z"/></svg>
+            Full screen
+          </button>
+          <button class="seg" data-mode="window">
+            <svg viewBox="0 0 24 24" width="17" height="17"><path fill="currentColor" d="M5 4h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Zm-.25 4.5v9.75c0 .14.11.25.25.25h14a.25.25 0 0 0 .25-.25V8.5H4.75ZM6 6a1 1 0 1 0 0 2 1 1 0 0 0 0-2Zm3 0a1 1 0 1 0 0 2 1 1 0 0 0 0-2Z"/></svg>
+            Window
+          </button>
+          <button class="seg" data-mode="region">
+            <svg viewBox="0 0 24 24" width="17" height="17"><path fill="currentColor" d="M7 3.75c0 .41-.34.75-.75.75H5.5v.75a.75.75 0 0 1-1.5 0V4.5A1.5 1.5 0 0 1 5.5 3h.75c.41 0 .75.34.75.75ZM4 9.25c.41 0 .75.34.75.75v4a.75.75 0 0 1-1.5 0v-4c0-.41.34-.75.75-.75ZM4.75 18v.75h.75a.75.75 0 0 1 0 1.5H5.5A1.5 1.5 0 0 1 4 18.75V18a.75.75 0 0 1 1.5 0Zm4.5-13.5c0-.41.34-.75.75-.75h4a.75.75 0 0 1 0 1.5h-4a.75.75 0 0 1-.75-.75Zm0 15c0-.41.34-.75.75-.75h4a.75.75 0 0 1 0 1.5h-4a.75.75 0 0 1-.75-.75ZM20 9.25c.41 0 .75.34.75.75v4a.75.75 0 0 1-1.5 0v-4c0-.41.34-.75.75-.75Zm-.75-4.75v.75a.75.75 0 0 0 1.5 0V4.5A1.5 1.5 0 0 0 19.25 3h-.75a.75.75 0 0 0 0 1.5h.75ZM20 17.25c.41 0 .75.34.75.75v.75a1.5 1.5 0 0 1-1.5 1.5h-.75a.75.75 0 0 1 0-1.5h.75V18c0-.41.34-.75.75-.75Z"/></svg>
+            Region
+          </button>
+        </div>
+        <button class="btn-ghost small" id="btnRefreshSources" title="Refresh sources">
+          <svg viewBox="0 0 24 24" width="15" height="15"><path fill="currentColor" d="M12 5a7 7 0 0 1 6.32 4H16a.75.75 0 0 0 0 1.5h4.25A.75.75 0 0 0 21 9.75V5.5a.75.75 0 0 0-1.5 0v1.7A8.5 8.5 0 0 0 3.5 12a.75.75 0 0 0 1.5 0A7 7 0 0 1 12 5Zm8.25 6.25a.75.75 0 0 0-.75.75 7 7 0 0 1-13.32 3H8a.75.75 0 0 0 0-1.5H3.75a.75.75 0 0 0-.75.75v4.25a.75.75 0 0 0 1.5 0v-1.7A8.5 8.5 0 0 0 20.5 12a.75.75 0 0 0-.75-.75Z"/></svg>
+          Refresh
+        </button>
+      </div>
+
+      <p class="hint" id="modeHint">Recording starts after a 3-second countdown.</p>
+
+      <div class="source-grid" id="sourceGrid" role="listbox" aria-label="Recording source"></div>
+
+      <div class="record-footer">
+        <div class="chips">
+          <div class="chip" id="chipMic">
+            <button class="chip-toggle" data-chip="mic" aria-pressed="false">
+              <svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3Zm-6.25 9a.75.75 0 0 1 1.5 0 4.75 4.75 0 0 0 9.5 0 .75.75 0 0 1 1.5 0 6.25 6.25 0 0 1-5.5 6.2v1.55h2.5a.75.75 0 0 1 0 1.5h-6.5a.75.75 0 0 1 0-1.5h2.5V18.2A6.25 6.25 0 0 1 5.75 12Z"/></svg>
+              <span>Microphone</span>
+              <span class="switch"></span>
+            </button>
+            <select class="device" id="micDevice" title="Microphone device"></select>
+          </div>
+          <div class="chip" id="chipCam">
+            <button class="chip-toggle" data-chip="camera" aria-pressed="false">
+              <svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M4.5 6A2.5 2.5 0 0 0 2 8.5v7A2.5 2.5 0 0 0 4.5 18h9a2.5 2.5 0 0 0 2.5-2.5v-1.3l3.4 2.3a1 1 0 0 0 1.6-.8V8.3a1 1 0 0 0-1.6-.8L16 9.8V8.5A2.5 2.5 0 0 0 13.5 6h-9Z"/></svg>
+              <span>Camera</span>
+              <span class="switch"></span>
+            </button>
+            <select class="device" id="camDevice" title="Camera device"></select>
+          </div>
+          <div class="chip" id="chipSys">
+            <button class="chip-toggle" data-chip="system" aria-pressed="false">
+              <svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M13 4.06a1 1 0 0 0-1.62-.78L7.15 6.7H4.5A1.5 1.5 0 0 0 3 8.2v7.6a1.5 1.5 0 0 0 1.5 1.5h2.65l4.23 3.42A1 1 0 0 0 13 19.94V4.06Zm3.28 4.4a.75.75 0 0 1 1.06.05 5.24 5.24 0 0 1 0 7 .75.75 0 1 1-1.1-1.02 3.74 3.74 0 0 0 0-4.98.75.75 0 0 1 .04-1.06Zm2.87-2.53a.75.75 0 0 1 1.06.06 9 9 0 0 1 0 12.06.75.75 0 1 1-1.12-1 7.5 7.5 0 0 0 0-10.06.75.75 0 0 1 .06-1.06Z"/></svg>
+              <span>System audio</span>
+              <span class="switch"></span>
+            </button>
+          </div>
+        </div>
+        <div class="start-wrap">
+          <span class="hotkey-hint" id="hotkeyHint"></span>
+          <button class="btn-record" id="btnStart">
+            <span class="rec-dot"></span>
+            Start recording
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ LIBRARY ============================ -->
+    <section id="view-library" class="view" hidden>
+      <div class="lib-head">
+        <h2 id="libCount">Library</h2>
+        <button class="btn-ghost small" id="btnOpenFolder">
+          <svg viewBox="0 0 24 24" width="15" height="15"><path fill="currentColor" d="M4 5.5A1.5 1.5 0 0 1 5.5 4h4.09a1.5 1.5 0 0 1 1.2.6l.92 1.23c.1.13.24.17.4.17h6.39A1.5 1.5 0 0 1 20 7.5v10A1.5 1.5 0 0 1 18.5 19h-13A1.5 1.5 0 0 1 4 17.5v-12Z"/></svg>
+          Open folder
+        </button>
+      </div>
+      <div class="lib-grid" id="libGrid"></div>
+      <div class="empty" id="libEmpty" hidden>
+        <div class="empty-art"><span class="rec-dot big"></span></div>
+        <p>No recordings yet.</p>
+        <p class="sub">Hit <strong>Start recording</strong> and your videos will show up here.</p>
+      </div>
+    </section>
+
+    <!-- ============================ REVIEW ============================ -->
+    <section id="view-review" class="view" hidden>
+      <div class="review-head">
+        <button class="btn-ghost small" id="btnReviewBack">
+          <svg viewBox="0 0 24 24" width="15" height="15"><path fill="currentColor" d="M14.7 5.3a1 1 0 0 1 0 1.4L9.42 12l5.3 5.3a1 1 0 1 1-1.42 1.4l-6-6a1 1 0 0 1 0-1.4l6-6a1 1 0 0 1 1.42 0Z"/></svg>
+          Library
+        </button>
+        <input class="name-input" id="reviewName" spellcheck="false" aria-label="Recording name" />
+        <span class="ext-label" id="reviewExt">.mp4</span>
+      </div>
+
+      <div class="player-card">
+        <video id="reviewVideo" preload="metadata"></video>
+        <div class="trim-zone">
+          <div class="time-readout"><span id="timeCur">0:00.0</span><span class="time-sep">/</span><span id="timeTotal">0:00.0</span></div>
+          <div class="trimbar" id="trimbar">
+            <div class="trim-track"></div>
+            <div class="trim-range" id="trimRange"></div>
+            <div class="playhead" id="playhead"></div>
+            <button class="trim-handle start" id="handleStart" aria-label="Trim start"></button>
+            <button class="trim-handle end" id="handleEnd" aria-label="Trim end"></button>
+          </div>
+          <div class="trim-labels">
+            <span id="trimStartLabel">0:00.0</span>
+            <span class="trim-note" id="trimNote">Drag the handles to trim the start and end</span>
+            <span id="trimEndLabel">0:00.0</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="review-actions">
+        <button class="btn-primary" id="btnReviewSave">Save</button>
+        <button class="btn-ghost" id="btnReviewCopy">Copy file path</button>
+        <button class="btn-ghost" id="btnReviewShow">Show in folder</button>
+        <span class="flex-spacer"></span>
+        <button class="btn-danger-ghost" id="btnReviewDelete">Delete</button>
+      </div>
+    </section>
+
+    <!-- ============================ SETTINGS ============================ -->
+    <section id="view-settings" class="view" hidden>
+      <div class="settings-head">
+        <button class="btn-ghost small" id="btnSettingsBack">
+          <svg viewBox="0 0 24 24" width="15" height="15"><path fill="currentColor" d="M14.7 5.3a1 1 0 0 1 0 1.4L9.42 12l5.3 5.3a1 1 0 1 1-1.42 1.4l-6-6a1 1 0 0 1 0-1.4l6-6a1 1 0 0 1 1.42 0Z"/></svg>
+          Back
+        </button>
+        <h2>Settings</h2>
+      </div>
+      <div class="settings-card">
+        <div class="setting-row">
+          <div>
+            <h3>Save folder</h3>
+            <p class="sub" id="saveDirLabel"></p>
+          </div>
+          <button class="btn-ghost" id="btnChangeFolder">Change…</button>
+        </div>
+        <div class="setting-row">
+          <div>
+            <h3>Start / stop hotkey</h3>
+            <p class="sub">Works anywhere in Windows, even when the app is hidden.</p>
+          </div>
+          <button class="hotkey-input" id="hotkeyInput" title="Click, then press the new shortcut"></button>
+        </div>
+        <div class="setting-row about">
+          <p class="sub">TheScreenRecorder <span id="appVersion"></span> · recordings are saved as MP4</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="processing" hidden>
+    <div class="processing-card">
+      <div class="spinner"></div>
+      <h3>Processing your recording…</h3>
+      <p class="sub">Converting to MP4. This usually takes a few seconds.</p>
+    </div>
+  </div>
+
+  <div id="toasts"></div>
+
+  <script src="launcher.js"></script>
+</body>
+</html>

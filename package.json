@@ -1,0 +1,59 @@
+{
+  "name": "thescreenrecorder",
+  "productName": "TheScreenRecorder",
+  "version": "1.0.0",
+  "description": "Dead-simple one-click screen recording for Windows. Screen, window or region + webcam bubble + mic, saved as shareable MP4.",
+  "author": "Jonah",
+  "license": "MIT",
+  "main": "dist/main/main.js",
+  "scripts": {
+    "icons": "node scripts/make-icons.mjs",
+    "build": "node scripts/make-icons.mjs && node scripts/build.mjs",
+    "typecheck": "tsc --noEmit",
+    "dev": "npm run build && electron .",
+    "dist": "npm run build && npm run typecheck && electron-builder --win"
+  },
+  "dependencies": {
+    "ffmpeg-static": "^5.2.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.0",
+    "electron": "^35.0.0",
+    "electron-builder": "^26.0.0",
+    "esbuild": "^0.25.0",
+    "typescript": "^5.8.0"
+  },
+  "build": {
+    "appId": "com.thescreenrecorder.app",
+    "productName": "TheScreenRecorder",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**",
+      "assets/**",
+      "package.json"
+    ],
+    "asarUnpack": [
+      "node_modules/ffmpeg-static/**"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "assets/icon.ico"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "artifactName": "${productName}-Setup-${version}.${ext}",
+      "shortcutName": "TheScreenRecorder",
+      "deleteAppDataOnUninstall": false
+    }
+  }
+}

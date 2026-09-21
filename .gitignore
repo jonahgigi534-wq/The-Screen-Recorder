@@ -1,0 +1,7 @@
+node_modules/
+dist/
+release/
+assets/icon.ico
+assets/icon-256.png
+assets/tray.png
+*.log
