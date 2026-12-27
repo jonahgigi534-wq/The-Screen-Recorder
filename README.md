@@ -91,3 +91,7 @@ When you stop, ffmpeg turns the WebM into an MP4. If the video is already H.264 
 - **Mic or camera blocked:** turn on access under Windows Settings > Privacy & security > Microphone or Camera.
 - **Hotkey does nothing:** another app probably owns it. Pick a different one in Settings.
 - **No system audio:** switch "System audio" on before you start recording.
+
+## License
+
+[MIT](LICENSE)
